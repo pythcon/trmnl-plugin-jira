@@ -1,0 +1,93 @@
+# Jira Calendar Daily Example Data
+# Use with display_mode: "Calendar_Daily"
+# Shows issues due today with detailed cards
+
+custom_fields:
+  display_mode: "calendar_daily"
+  show_priority: "yes"
+  show_issue_type: "yes"
+  show_assignee: "yes"
+  max_calendar_items: 5
+  date_format: "short"
+
+variables:
+  app_name: Jira
+  last_updated: "2025-01-15T10:30:00Z"
+  timezone:
+    name: "America/New_York"
+    offset_seconds: -18000
+
+  current_user:
+    display_name: "John Smith"
+
+  # Today's date info for daily view
+  today:
+    date: "2025-01-15"
+    day_name: "Wednesday"
+    month_name: "January"
+    day_number: 15
+    year: 2025
+
+  calendar:
+    count: 5
+    items:
+      - key: "PROJ-128"
+        summary: "Security audit findings remediation - Critical vulnerability in auth module"
+        due_date: "2025-01-15"
+        priority: "Highest"
+        priority_id: 1
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        assignee: "John Smith"
+        days_until: 0
+        is_overdue: false
+      - key: "PROJ-135"
+        summary: "Deploy staging environment for QA team"
+        due_date: "2025-01-15"
+        priority: "High"
+        priority_id: 2
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "Jane Doe"
+        days_until: 0
+        is_overdue: false
+      - key: "PROJ-136"
+        summary: "Review and merge feature branch for user profiles"
+        due_date: "2025-01-15"
+        priority: "High"
+        priority_id: 2
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "Bob Wilson"
+        days_until: 0
+        is_overdue: false
+      - key: "PROJ-137"
+        summary: "Update error handling in API endpoints"
+        due_date: "2025-01-15"
+        priority: "Medium"
+        priority_id: 3
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        days_until: 0
+        is_overdue: false
+      - key: "PROJ-138"
+        summary: "Write unit tests for payment module"
+        due_date: "2025-01-15"
+        priority: "Medium"
+        priority_id: 3
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Sub-task"
+        issue_type_icon: "subtask"
+        assignee: "Alice Chen"
+        days_until: 0
+        is_overdue: false

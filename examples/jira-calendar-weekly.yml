@@ -1,0 +1,174 @@
+# Jira Calendar Weekly Example Data
+# Use with display_mode: "Calendar_Weekly"
+# Shows 7-day grid with issues due each day
+
+custom_fields:
+  display_mode: "calendar_weekly"
+  show_priority: "yes"
+  show_issue_type: "yes"
+  max_calendar_items: 3
+  date_format: "short"
+
+variables:
+  app_name: Jira
+  last_updated: "2025-01-15T10:30:00Z"
+  timezone:
+    name: "America/New_York"
+    offset_seconds: -18000
+
+  current_user:
+    display_name: "John Smith"
+
+  # Week info for weekly view
+  week:
+    start_date: "2025-01-12"
+    end_date: "2025-01-18"
+    total_issues: 12
+
+  # Today marker
+  today:
+    date: "2025-01-15"
+    day_of_week: 3  # 0=Sun, 3=Wed
+
+  calendar:
+    count: 12
+    items:
+      # Sunday Jan 12
+      - key: "PROJ-140"
+        summary: "Weekend deployment prep"
+        due_date: "2025-01-12"
+        priority: "Low"
+        priority_id: 4
+        status: "Done"
+        status_category: "done"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: -3
+        is_overdue: false
+      # Monday Jan 13
+      - key: "PROJ-141"
+        summary: "Sprint planning meeting"
+        due_date: "2025-01-13"
+        priority: "High"
+        priority_id: 2
+        status: "Done"
+        status_category: "done"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: -2
+        is_overdue: false
+      - key: "PROJ-142"
+        summary: "Review Q4 metrics"
+        due_date: "2025-01-13"
+        priority: "Medium"
+        priority_id: 3
+        status: "Done"
+        status_category: "done"
+        issue_type: "Story"
+        issue_type_icon: "story"
+        days_until: -2
+        is_overdue: false
+      # Tuesday Jan 14
+      - key: "PROJ-143"
+        summary: "Fix mobile responsive bugs"
+        due_date: "2025-01-14"
+        priority: "High"
+        priority_id: 2
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        days_until: -1
+        is_overdue: true
+      # Wednesday Jan 15 (TODAY)
+      - key: "PROJ-128"
+        summary: "Security audit remediation"
+        due_date: "2025-01-15"
+        priority: "Highest"
+        priority_id: 1
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        days_until: 0
+        is_overdue: false
+      - key: "PROJ-135"
+        summary: "Deploy staging"
+        due_date: "2025-01-15"
+        priority: "High"
+        priority_id: 2
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 0
+        is_overdue: false
+      - key: "PROJ-136"
+        summary: "Review feature branch"
+        due_date: "2025-01-15"
+        priority: "High"
+        priority_id: 2
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 0
+        is_overdue: false
+      # Thursday Jan 16
+      - key: "PROJ-130"
+        summary: "Code review for auth"
+        due_date: "2025-01-16"
+        priority: "High"
+        priority_id: 2
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 1
+        is_overdue: false
+      # Friday Jan 17
+      - key: "PROJ-124"
+        summary: "Fix login CSS"
+        due_date: "2025-01-17"
+        priority: "High"
+        priority_id: 2
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        days_until: 2
+        is_overdue: false
+      - key: "PROJ-144"
+        summary: "API rate limiting"
+        due_date: "2025-01-17"
+        priority: "Medium"
+        priority_id: 3
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Story"
+        issue_type_icon: "story"
+        days_until: 2
+        is_overdue: false
+      # Saturday Jan 18
+      - key: "PROJ-125"
+        summary: "Database migration"
+        due_date: "2025-01-18"
+        priority: "Medium"
+        priority_id: 3
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 3
+        is_overdue: false
+      - key: "PROJ-145"
+        summary: "Weekend monitoring setup"
+        due_date: "2025-01-18"
+        priority: "Low"
+        priority_id: 4
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 3
+        is_overdue: false

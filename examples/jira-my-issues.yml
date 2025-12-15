@@ -1,0 +1,185 @@
+# Jira My Issues Example Data
+# Use with display_mode: "My_Issues"
+# Shows focused list of issues assigned to current user
+
+custom_fields:
+  display_mode: "my_issues"
+  show_priority: "yes"
+  show_issue_type: "yes"
+  show_assignee: "no"
+  max_issues: 10
+  date_format: "relative"
+  priority_filter: "all"
+  status_filter: "done_excluded"
+
+variables:
+  app_name: Jira
+  last_updated: "2025-01-15T10:30:00Z"
+  timezone:
+    name: "America/New_York"
+    offset_seconds: -18000
+
+  current_user:
+    account_id: "557058:abc123"
+    display_name: "John Smith"
+    email: "john.smith@company.com"
+
+  my_issues:
+    count: 12
+    items:
+      - key: "PROJ-128"
+        summary: "Security audit findings remediation - Critical vulnerability in authentication module needs immediate attention"
+        status: "To Do"
+        status_category: "new"
+        priority: "Highest"
+        priority_id: 1
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        assignee: "John Smith"
+        due_date: "2025-01-14"
+        days_until_due: -1
+        is_overdue: true
+        time_ago: "2 days ago"
+      - key: "PROJ-123"
+        summary: "Implement user authentication flow with OAuth2 and JWT tokens"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "High"
+        priority_id: 2
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-20"
+        days_until_due: 5
+        is_overdue: false
+        time_ago: "1 hour ago"
+      - key: "PROJ-124"
+        summary: "Fix login page CSS alignment issue on mobile devices"
+        status: "To Do"
+        status_category: "new"
+        priority: "High"
+        priority_id: 2
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        assignee: "John Smith"
+        due_date: "2025-01-17"
+        days_until_due: 2
+        is_overdue: false
+        time_ago: "3 hours ago"
+      - key: "PROJ-125"
+        summary: "Database migration script for version 2.0 release"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: "2025-01-18"
+        days_until_due: 3
+        is_overdue: false
+        time_ago: "5 hours ago"
+      - key: "PROJ-127"
+        summary: "Performance optimization for dashboard loading time"
+        status: "In Review"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-19"
+        days_until_due: 4
+        is_overdue: false
+        time_ago: "2 hours ago"
+      - key: "PROJ-137"
+        summary: "Update error handling in API endpoints for better debugging"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-15"
+        days_until_due: 0
+        is_overdue: false
+        time_ago: "4 hours ago"
+      - key: "PROJ-126"
+        summary: "API documentation update for new endpoints"
+        status: "To Do"
+        status_category: "new"
+        priority: "Low"
+        priority_id: 4
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: "2025-01-22"
+        days_until_due: 7
+        is_overdue: false
+        time_ago: "1 day ago"
+      - key: "PROJ-170"
+        summary: "Refactor user service to use dependency injection"
+        status: "To Do"
+        status_category: "new"
+        priority: "Low"
+        priority_id: 4
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-25"
+        days_until_due: 10
+        is_overdue: false
+        time_ago: "3 days ago"
+      - key: "PROJ-171"
+        summary: "Add integration tests for payment gateway"
+        status: "To Do"
+        status_category: "new"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Sub-task"
+        issue_type_icon: "subtask"
+        assignee: "John Smith"
+        due_date: "2025-01-21"
+        days_until_due: 6
+        is_overdue: false
+        time_ago: "2 days ago"
+      - key: "PROJ-172"
+        summary: "Research caching strategies for API responses"
+        status: "To Do"
+        status_category: "new"
+        priority: "Low"
+        priority_id: 4
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: ""
+        days_until_due: null
+        is_overdue: false
+        time_ago: "1 week ago"
+      - key: "PROJ-173"
+        summary: "Update README with deployment instructions"
+        status: "To Do"
+        status_category: "new"
+        priority: "Lowest"
+        priority_id: 5
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: ""
+        days_until_due: null
+        is_overdue: false
+        time_ago: "1 week ago"
+      - key: "PROJ-174"
+        summary: "Code cleanup and linting fixes"
+        status: "To Do"
+        status_category: "new"
+        priority: "Lowest"
+        priority_id: 5
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: ""
+        days_until_due: null
+        is_overdue: false
+        time_ago: "2 weeks ago"

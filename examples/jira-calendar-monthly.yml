@@ -1,0 +1,162 @@
+# Jira Calendar Monthly Example Data
+# Use with display_mode: "Calendar_Monthly"
+# Shows 6-week grid (7 days x 6 weeks) with issue counts per day
+
+custom_fields:
+  display_mode: "calendar_monthly"
+  max_calendar_items: 2
+  date_format: "short"
+
+variables:
+  app_name: Jira
+  last_updated: "2025-01-15T10:30:00Z"
+  timezone:
+    name: "America/New_York"
+    offset_seconds: -18000
+
+  current_user:
+    display_name: "John Smith"
+
+  # Month info for monthly view
+  month:
+    name: "January"
+    year: 2025
+    first_day_of_week: 3  # 0=Sun, Wednesday for Jan 1, 2025
+    days_in_month: 31
+    total_issues: 18
+
+  # Today marker
+  today:
+    date: "2025-01-15"
+    day_number: 15
+
+  # Calendar items with counts per day
+  # The template will group these by due_date
+  calendar:
+    count: 18
+    items:
+      # Week 1 (Dec 29 - Jan 4)
+      - key: "PROJ-150"
+        summary: "Holiday catchup"
+        due_date: "2025-01-02"
+        priority: "Low"
+        priority_id: 4
+        days_until: -13
+      # Week 2 (Jan 5-11)
+      - key: "PROJ-151"
+        summary: "Sprint kickoff"
+        due_date: "2025-01-06"
+        priority: "High"
+        priority_id: 2
+        days_until: -9
+      - key: "PROJ-152"
+        summary: "Design review"
+        due_date: "2025-01-06"
+        priority: "Medium"
+        priority_id: 3
+        days_until: -9
+      - key: "PROJ-153"
+        summary: "Setup dev env"
+        due_date: "2025-01-08"
+        priority: "High"
+        priority_id: 2
+        days_until: -7
+      - key: "PROJ-154"
+        summary: "Code standards doc"
+        due_date: "2025-01-10"
+        priority: "Low"
+        priority_id: 4
+        days_until: -5
+      - key: "PROJ-155"
+        summary: "Team sync"
+        due_date: "2025-01-10"
+        priority: "Medium"
+        priority_id: 3
+        days_until: -5
+      - key: "PROJ-156"
+        summary: "Architecture review"
+        due_date: "2025-01-10"
+        priority: "High"
+        priority_id: 2
+        days_until: -5
+      # Week 3 (Jan 12-18) - Current week
+      - key: "PROJ-141"
+        summary: "Sprint planning"
+        due_date: "2025-01-13"
+        priority: "High"
+        priority_id: 2
+        days_until: -2
+      - key: "PROJ-142"
+        summary: "Review metrics"
+        due_date: "2025-01-13"
+        priority: "Medium"
+        priority_id: 3
+        days_until: -2
+      - key: "PROJ-128"
+        summary: "Security audit"
+        due_date: "2025-01-15"
+        priority: "Highest"
+        priority_id: 1
+        days_until: 0
+      - key: "PROJ-135"
+        summary: "Deploy staging"
+        due_date: "2025-01-15"
+        priority: "High"
+        priority_id: 2
+        days_until: 0
+      - key: "PROJ-136"
+        summary: "Feature review"
+        due_date: "2025-01-15"
+        priority: "High"
+        priority_id: 2
+        days_until: 0
+      - key: "PROJ-130"
+        summary: "Code review"
+        due_date: "2025-01-16"
+        priority: "High"
+        priority_id: 2
+        days_until: 1
+      - key: "PROJ-124"
+        summary: "Fix CSS bugs"
+        due_date: "2025-01-17"
+        priority: "High"
+        priority_id: 2
+        days_until: 2
+      # Week 4 (Jan 19-25)
+      - key: "PROJ-127"
+        summary: "Performance opt"
+        due_date: "2025-01-19"
+        priority: "Medium"
+        priority_id: 3
+        days_until: 4
+      - key: "PROJ-123"
+        summary: "Auth flow"
+        due_date: "2025-01-20"
+        priority: "High"
+        priority_id: 2
+        days_until: 5
+      - key: "PROJ-126"
+        summary: "API docs"
+        due_date: "2025-01-22"
+        priority: "Low"
+        priority_id: 4
+        days_until: 7
+      - key: "PROJ-160"
+        summary: "Sprint review"
+        due_date: "2025-01-24"
+        priority: "High"
+        priority_id: 2
+        days_until: 9
+      # Week 5 (Jan 26 - Feb 1)
+      - key: "PROJ-161"
+        summary: "Retrospective"
+        due_date: "2025-01-27"
+        priority: "Medium"
+        priority_id: 3
+        days_until: 12
+      - key: "PROJ-162"
+        summary: "Release prep"
+        due_date: "2025-01-31"
+        priority: "High"
+        priority_id: 2
+        days_until: 16

@@ -1,0 +1,164 @@
+# Jira Sprint Board Example Data
+# Use with display_mode: "Sprint_Board"
+# Shows Kanban-style columns: To Do | In Progress | Done
+
+custom_fields:
+  display_mode: "sprint_board"
+  show_priority: "yes"
+  show_issue_type: "yes"
+  show_assignee: "yes"
+  max_sprint_items: 6
+  date_format: "short"
+
+variables:
+  app_name: Jira
+  last_updated: "2025-01-15T10:30:00Z"
+  timezone:
+    name: "America/New_York"
+    offset_seconds: -18000
+
+  current_user:
+    display_name: "John Smith"
+
+  sprint:
+    id: 42
+    name: "Sprint 15"
+    goal: "Complete authentication module and resolve critical security issues"
+    state: "active"
+    start_date: "2025-01-06"
+    end_date: "2025-01-20"
+    days_remaining: 5
+    total: 24
+    completed: 16
+    remaining: 8
+    progress_percent: 67
+    todo:
+      count: 6
+      items:
+        - key: "PROJ-128"
+          summary: "Security audit remediation"
+          priority: "Highest"
+          priority_id: 1
+          issue_type: "Bug"
+          issue_type_icon: "bug"
+          assignee: "John Smith"
+        - key: "PROJ-124"
+          summary: "Fix login CSS alignment"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Bug"
+          issue_type_icon: "bug"
+          assignee: "John Smith"
+        - key: "PROJ-130"
+          summary: "Code review for auth PR"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Task"
+          issue_type_icon: "task"
+          assignee: "Jane Doe"
+        - key: "PROJ-126"
+          summary: "API documentation update"
+          priority: "Low"
+          priority_id: 4
+          issue_type: "Task"
+          issue_type_icon: "task"
+          assignee: "John Smith"
+        - key: "PROJ-180"
+          summary: "Write E2E tests for login"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Sub-task"
+          issue_type_icon: "subtask"
+          assignee: "Alice Chen"
+        - key: "PROJ-181"
+          summary: "Update CI/CD pipeline"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Task"
+          issue_type_icon: "task"
+          assignee: "Bob Wilson"
+    in_progress:
+      count: 4
+      items:
+        - key: "PROJ-123"
+          summary: "Implement user auth flow"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Story"
+          issue_type_icon: "story"
+          assignee: "John Smith"
+        - key: "PROJ-125"
+          summary: "Database migration script"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Task"
+          issue_type_icon: "task"
+          assignee: "John Smith"
+        - key: "PROJ-127"
+          summary: "Dashboard performance opt"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Story"
+          issue_type_icon: "story"
+          assignee: "John Smith"
+        - key: "PROJ-131"
+          summary: "Update unit tests"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Sub-task"
+          issue_type_icon: "subtask"
+          assignee: "Bob Wilson"
+    done:
+      count: 14
+      items:
+        - key: "PROJ-100"
+          summary: "Project setup and config"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Task"
+          issue_type_icon: "task"
+          assignee: "John Smith"
+        - key: "PROJ-101"
+          summary: "Database schema design"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Story"
+          issue_type_icon: "story"
+          assignee: "Jane Doe"
+        - key: "PROJ-102"
+          summary: "User model implementation"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Story"
+          issue_type_icon: "story"
+          assignee: "John Smith"
+        - key: "PROJ-103"
+          summary: "Session management setup"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Story"
+          issue_type_icon: "story"
+          assignee: "John Smith"
+        - key: "PROJ-104"
+          summary: "Password hashing util"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Task"
+          issue_type_icon: "task"
+          assignee: "Alice Chen"
+        - key: "PROJ-105"
+          summary: "JWT token generation"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Story"
+          issue_type_icon: "story"
+          assignee: "John Smith"
+
+  project_stats:
+    project_key: "PROJ"
+    project_name: "Project Alpha"
+    total_issues: 156
+    open: 28
+    in_progress: 12
+    done: 116
+    overdue: 3

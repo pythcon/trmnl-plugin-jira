@@ -1,0 +1,429 @@
+# Jira Dashboard Test Data
+# Use with display_mode: "Dashboard"
+# For other views, copy variables from examples/ directory
+
+custom_fields:
+  display_mode: "dashboard"
+  show_assigned_to_me: "yes"
+  show_due_soon: "yes"
+  show_in_progress: "yes"
+  show_done_count: "yes"
+  show_sprint_progress: "yes"
+  show_recent_activity: "yes"
+  show_priority: "yes"
+  show_issue_type: "yes"
+  show_assignee: "yes"
+  max_issues: 8
+  max_calendar_items: 3
+  max_sprint_items: 5
+  due_soon_days: 7
+  date_format: "relative"
+  priority_filter: "all"
+  status_filter: "all"
+
+variables:
+  app_name: Jira
+  last_updated: "2025-01-15T10:30:00Z"
+  timezone:
+    name: "America/New_York"
+    offset_seconds: -18000
+
+  current_user:
+    account_id: "557058:abc123"
+    display_name: "John Smith"
+    email: "john.smith@company.com"
+
+  my_issues:
+    count: 8
+    items:
+      - key: "PROJ-123"
+        summary: "Implement user authentication flow"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "High"
+        priority_id: 2
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-20"
+        days_until_due: 5
+        is_overdue: false
+        time_ago: "1 hour ago"
+      - key: "PROJ-124"
+        summary: "Fix login page CSS alignment issue"
+        status: "To Do"
+        status_category: "new"
+        priority: "High"
+        priority_id: 2
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        assignee: "John Smith"
+        due_date: "2025-01-17"
+        days_until_due: 2
+        is_overdue: false
+        time_ago: "3 hours ago"
+      - key: "PROJ-125"
+        summary: "Database migration script for v2.0"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: "2025-01-18"
+        days_until_due: 3
+        is_overdue: false
+        time_ago: "5 hours ago"
+      - key: "PROJ-126"
+        summary: "API documentation update for new endpoints"
+        status: "To Do"
+        status_category: "new"
+        priority: "Low"
+        priority_id: 4
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: "2025-01-22"
+        days_until_due: 7
+        is_overdue: false
+        time_ago: "1 day ago"
+      - key: "PROJ-127"
+        summary: "Performance optimization for dashboard"
+        status: "In Review"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-19"
+        days_until_due: 4
+        is_overdue: false
+        time_ago: "2 hours ago"
+
+  due_soon:
+    count: 5
+    items:
+      - key: "PROJ-124"
+        summary: "Fix login page CSS alignment issue"
+        status: "To Do"
+        status_category: "new"
+        priority: "High"
+        priority_id: 2
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        assignee: "John Smith"
+        due_date: "2025-01-17"
+        days_until_due: 2
+        is_overdue: false
+      - key: "PROJ-125"
+        summary: "Database migration script for v2.0"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: "2025-01-18"
+        days_until_due: 3
+        is_overdue: false
+      - key: "PROJ-130"
+        summary: "Code review for authentication PR"
+        status: "To Do"
+        status_category: "new"
+        priority: "High"
+        priority_id: 2
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "Jane Doe"
+        due_date: "2025-01-16"
+        days_until_due: 1
+        is_overdue: false
+      - key: "PROJ-131"
+        summary: "Update unit tests for user module"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Sub-task"
+        issue_type_icon: "subtask"
+        assignee: "Bob Wilson"
+        due_date: "2025-01-19"
+        days_until_due: 4
+        is_overdue: false
+      - key: "PROJ-128"
+        summary: "Security audit findings remediation"
+        status: "To Do"
+        status_category: "new"
+        priority: "Highest"
+        priority_id: 1
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        assignee: "John Smith"
+        due_date: "2025-01-14"
+        days_until_due: -1
+        is_overdue: true
+
+  in_progress:
+    count: 4
+    items:
+      - key: "PROJ-123"
+        summary: "Implement user authentication flow"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "High"
+        priority_id: 2
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-20"
+        days_until_due: 5
+        is_overdue: false
+      - key: "PROJ-125"
+        summary: "Database migration script for v2.0"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Task"
+        issue_type_icon: "task"
+        assignee: "John Smith"
+        due_date: "2025-01-18"
+        days_until_due: 3
+        is_overdue: false
+      - key: "PROJ-127"
+        summary: "Performance optimization for dashboard"
+        status: "In Review"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Story"
+        issue_type_icon: "story"
+        assignee: "John Smith"
+        due_date: "2025-01-19"
+        days_until_due: 4
+        is_overdue: false
+      - key: "PROJ-131"
+        summary: "Update unit tests for user module"
+        status: "In Progress"
+        status_category: "indeterminate"
+        priority: "Medium"
+        priority_id: 3
+        issue_type: "Sub-task"
+        issue_type_icon: "subtask"
+        assignee: "Bob Wilson"
+        due_date: "2025-01-19"
+        days_until_due: 4
+        is_overdue: false
+
+  sprint:
+    id: 42
+    name: "Sprint 15"
+    goal: "Complete authentication module and security fixes"
+    state: "active"
+    start_date: "2025-01-06"
+    end_date: "2025-01-20"
+    days_remaining: 5
+    total: 24
+    completed: 16
+    remaining: 8
+    progress_percent: 67
+    todo:
+      count: 4
+      items:
+        - key: "PROJ-124"
+          summary: "Fix login page CSS alignment"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Bug"
+          issue_type_icon: "bug"
+        - key: "PROJ-130"
+          summary: "Code review for auth PR"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Task"
+          issue_type_icon: "task"
+        - key: "PROJ-126"
+          summary: "API documentation update"
+          priority: "Low"
+          priority_id: 4
+          issue_type: "Task"
+          issue_type_icon: "task"
+        - key: "PROJ-128"
+          summary: "Security audit remediation"
+          priority: "Highest"
+          priority_id: 1
+          issue_type: "Bug"
+          issue_type_icon: "bug"
+    in_progress:
+      count: 4
+      items:
+        - key: "PROJ-123"
+          summary: "Implement user auth flow"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Story"
+          issue_type_icon: "story"
+        - key: "PROJ-125"
+          summary: "Database migration script"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Task"
+          issue_type_icon: "task"
+        - key: "PROJ-127"
+          summary: "Dashboard performance"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Story"
+          issue_type_icon: "story"
+        - key: "PROJ-131"
+          summary: "Update unit tests"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Sub-task"
+          issue_type_icon: "subtask"
+    done:
+      count: 16
+      items:
+        - key: "PROJ-100"
+          summary: "Project setup and config"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Task"
+          issue_type_icon: "task"
+        - key: "PROJ-101"
+          summary: "Database schema design"
+          priority: "High"
+          priority_id: 2
+          issue_type: "Story"
+          issue_type_icon: "story"
+        - key: "PROJ-102"
+          summary: "User model implementation"
+          priority: "Medium"
+          priority_id: 3
+          issue_type: "Story"
+          issue_type_icon: "story"
+
+  project_stats:
+    project_key: "PROJ"
+    project_name: "Project Alpha"
+    total_issues: 156
+    open: 28
+    in_progress: 12
+    done: 116
+    overdue: 3
+    unassigned: 5
+
+  calendar:
+    count: 12
+    items:
+      - key: "PROJ-130"
+        summary: "Code review for authentication PR"
+        due_date: "2025-01-16"
+        priority: "High"
+        priority_id: 2
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 1
+        is_overdue: false
+      - key: "PROJ-124"
+        summary: "Fix login page CSS alignment"
+        due_date: "2025-01-17"
+        priority: "High"
+        priority_id: 2
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Bug"
+        issue_type_icon: "bug"
+        days_until: 2
+        is_overdue: false
+      - key: "PROJ-125"
+        summary: "Database migration script"
+        due_date: "2025-01-18"
+        priority: "Medium"
+        priority_id: 3
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 3
+        is_overdue: false
+      - key: "PROJ-127"
+        summary: "Dashboard performance optimization"
+        due_date: "2025-01-19"
+        priority: "Medium"
+        priority_id: 3
+        status: "In Review"
+        status_category: "indeterminate"
+        issue_type: "Story"
+        issue_type_icon: "story"
+        days_until: 4
+        is_overdue: false
+      - key: "PROJ-131"
+        summary: "Update unit tests for user module"
+        due_date: "2025-01-19"
+        priority: "Medium"
+        priority_id: 3
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Sub-task"
+        issue_type_icon: "subtask"
+        days_until: 4
+        is_overdue: false
+      - key: "PROJ-123"
+        summary: "Implement user authentication flow"
+        due_date: "2025-01-20"
+        priority: "High"
+        priority_id: 2
+        status: "In Progress"
+        status_category: "indeterminate"
+        issue_type: "Story"
+        issue_type_icon: "story"
+        days_until: 5
+        is_overdue: false
+      - key: "PROJ-126"
+        summary: "API documentation update"
+        due_date: "2025-01-22"
+        priority: "Low"
+        priority_id: 4
+        status: "To Do"
+        status_category: "new"
+        issue_type: "Task"
+        issue_type_icon: "task"
+        days_until: 7
+        is_overdue: false
+
+  recent_activity:
+    count: 8
+    items:
+      - key: "PROJ-127"
+        summary: "Performance optimization for dashboard"
+        action: "status_changed"
+        from_status: "In Progress"
+        to_status: "In Review"
+        time_ago: "15 min ago"
+        actor: "John Smith"
+      - key: "PROJ-123"
+        summary: "Implement user authentication flow"
+        action: "commented"
+        time_ago: "1 hour ago"
+        actor: "Jane Doe"
+      - key: "PROJ-125"
+        summary: "Database migration script"
+        action: "updated"
+        time_ago: "2 hours ago"
+        actor: "John Smith"
+      - key: "PROJ-130"
+        summary: "Code review for auth PR"
+        action: "created"
+        time_ago: "3 hours ago"
+        actor: "Jane Doe"
+      - key: "PROJ-124"
+        summary: "Fix login page CSS"
+        action: "assigned"
+        time_ago: "5 hours ago"
+        actor: "Bob Wilson"

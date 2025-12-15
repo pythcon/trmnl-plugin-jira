@@ -1,0 +1,1140 @@
+{% comment %}
+  Full Layout (800x480) - Jira Dashboard
+  Supports: Dashboard, Calendar (Daily, Weekly, Monthly), My Issues, Sprint Board
+{% endcomment %}
+
+{% assign display_mode = trmnl.plugin_settings.custom_fields_values.display_mode | default: "Dashboard" | downcase %}
+{% assign show_assigned_to_me = trmnl.plugin_settings.custom_fields_values.show_assigned_to_me | default: "yes" | downcase %}
+{% assign show_due_soon = trmnl.plugin_settings.custom_fields_values.show_due_soon | default: "yes" | downcase %}
+{% assign show_in_progress = trmnl.plugin_settings.custom_fields_values.show_in_progress | default: "yes" | downcase %}
+{% assign show_sprint_progress = trmnl.plugin_settings.custom_fields_values.show_sprint_progress | default: "yes" | downcase %}
+{% assign show_recent_activity = trmnl.plugin_settings.custom_fields_values.show_recent_activity | default: "yes" | downcase %}
+{% assign show_priority = trmnl.plugin_settings.custom_fields_values.show_priority | default: "yes" | downcase %}
+{% assign show_issue_type = trmnl.plugin_settings.custom_fields_values.show_issue_type | default: "yes" | downcase %}
+{% assign show_assignee = trmnl.plugin_settings.custom_fields_values.show_assignee | default: "yes" | downcase %}
+{% assign max_issues = trmnl.plugin_settings.custom_fields_values.max_issues | default: 8 | plus: 0 %}
+{% assign max_calendar_items = trmnl.plugin_settings.custom_fields_values.max_calendar_items | default: 3 | plus: 0 %}
+{% assign max_sprint_items = trmnl.plugin_settings.custom_fields_values.max_sprint_items | default: 5 | plus: 0 %}
+{% assign date_format = trmnl.plugin_settings.custom_fields_values.date_format | default: "relative" | downcase %}
+
+{% comment %} SVG Icons for Issue Types {% endcomment %}
+{%- capture icon_story -%}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="12" x2="15" y2="12"/></svg>{%- endcapture -%}
+{%- capture icon_bug -%}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>{%- endcapture -%}
+{%- capture icon_task -%}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>{%- endcapture -%}
+{%- capture icon_subtask -%}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 12l2 2 3-3"/></svg>{%- endcapture -%}
+{%- capture icon_epic -%}<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>{%- endcapture -%}
+
+{% comment %} Jira Logo {% endcomment %}
+{%- capture logo_jira -%}<svg xmlns="http://www.w3.org/2000/svg" height="18" viewBox="0 0 24 24"><defs><linearGradient id="jira-blue" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2684FF"/><stop offset="100%" style="stop-color:#0052CC"/></linearGradient></defs><path d="M11.53 2c0 2.4 1.97 4.35 4.35 4.35h1.78v1.7c0 2.4 1.94 4.34 4.34 4.35V2.84a.84.84 0 0 0-.84-.84h-9.63z" fill="url(#jira-blue)"/><path d="M6.77 6.82a4.35 4.35 0 0 0 4.34 4.34h1.8v1.72a4.35 4.35 0 0 0 4.34 4.34V7.65a.84.84 0 0 0-.83-.83H6.77z" fill="url(#jira-blue)"/><path d="M2 11.65a4.35 4.35 0 0 0 4.35 4.35h1.78v1.72c0 2.4 1.94 4.34 4.34 4.35v-9.58a.84.84 0 0 0-.83-.84H2z" fill="url(#jira-blue)"/></svg>{%- endcapture -%}
+
+<style>
+  /* ===== BASE STYLES ===== */
+  .jira-full {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    padding: 16px;
+    height: 430px;
+    box-sizing: border-box;
+  }
+  .jira-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+  }
+  .jira-col--left { flex: 0 0 240px; }
+  .jira-col--middle { flex: 1; }
+  .jira-col--right { flex: 0 0 200px; }
+  .jira-card {
+    background: white;
+    border: 3px solid black;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    overflow: hidden;
+  }
+  .jira-card--half { flex: 1; min-height: 0; }
+  .jira-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #ccc;
+  }
+  .jira-header-title {
+    font-family: 'DepartureMono', monospace;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .jira-badge {
+    font-family: 'DepartureMono', monospace;
+    font-size: 11px;
+    background: #e5e5e5;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .jira-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    overflow: hidden;
+  }
+  .jira-empty {
+    font-family: 'DepartureMono', monospace;
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    padding: 8px;
+  }
+
+  /* ===== ISSUE ITEM STYLES ===== */
+  .jira-issue {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .jira-issue:last-child { border-bottom: none; }
+  .jira-issue-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .jira-issue-key {
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    color: #666;
+    flex-shrink: 0;
+  }
+  .jira-issue-summary {
+    font-family: 'DepartureMono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+  }
+  .jira-issue-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    color: #666;
+  }
+  .jira-issue-icons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .jira-type-icon {
+    display: flex;
+    align-items: center;
+  }
+  .jira-priority {
+    font-family: 'DepartureMono', monospace;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 1px 3px;
+    border-radius: 2px;
+    border: 1px solid black;
+  }
+  .jira-priority--highest { background: black; color: white; }
+  .jira-priority--high { background: #666; color: white; }
+  .jira-priority--medium { background: #e5e5e5; }
+  .jira-priority--low { background: white; }
+  .jira-priority--lowest { background: white; color: #999; }
+  .jira-status {
+    font-family: 'DepartureMono', monospace;
+    font-size: 9px;
+    padding: 1px 4px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .jira-status--new { background: white; border: 1px solid black; }
+  .jira-status--indeterminate { background: #e5e5e5; border: 1px solid #999; }
+  .jira-status--done { background: black; color: white; }
+  .jira-overdue {
+    font-family: 'DepartureMono', monospace;
+    font-size: 8px;
+    font-weight: bold;
+    background: black;
+    color: white;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+
+  /* ===== SPRINT PROGRESS ===== */
+  .jira-sprint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 4px;
+  }
+  .jira-sprint-name {
+    font-family: 'DepartureMono', monospace;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .jira-sprint-days {
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    color: #666;
+  }
+  .jira-progress {
+    width: 100%;
+    height: 8px;
+    background: #e5e5e5;
+    border: 1px solid black;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .jira-progress-bar {
+    height: 100%;
+    background: black;
+  }
+  .jira-sprint-stats {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DepartureMono', monospace;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  /* ===== PROJECT STATS ===== */
+  .jira-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    flex: 1;
+  }
+  .jira-stat-box {
+    border: 2px solid black;
+    border-radius: 6px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .jira-stat-value {
+    font-family: 'DepartureMono', monospace;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+  }
+  .jira-stat-label {
+    font-family: 'DepartureMono', monospace;
+    font-size: 9px;
+    color: #666;
+  }
+
+  /* ===== CALENDAR STYLES ===== */
+  .calendar-container {
+    padding: 12px;
+    height: 430px;
+    box-sizing: border-box;
+  }
+  .calendar-card {
+    background: white;
+    border: 3px solid black;
+    border-radius: 8px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 2px solid black;
+  }
+  .calendar-title {
+    font-family: 'DepartureMono', monospace;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .calendar-subtitle {
+    font-family: 'DepartureMono', monospace;
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* Daily View */
+  .calendar-daily-items {
+    flex: 1;
+    padding: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .calendar-daily-event {
+    background: #f5f5f5;
+    border: 2px solid black;
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .calendar-daily-event-info { flex: 1; min-width: 0; }
+  .calendar-daily-event-title {
+    font-family: 'DepartureMono', monospace;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .calendar-daily-event-meta {
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    color: #666;
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Weekly Grid */
+  .calendar-week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    flex: 1;
+    overflow: hidden;
+  }
+  .calendar-day-col {
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .calendar-day-col:last-child { border-right: none; }
+  .calendar-day-header {
+    padding: 8px 4px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    background: #f5f5f5;
+  }
+  .calendar-day-name {
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .calendar-day-date {
+    font-family: 'DepartureMono', monospace;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .calendar-day-header.today {
+    background: black;
+    color: white;
+  }
+  .calendar-day-items {
+    flex: 1;
+    padding: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .calendar-event {
+    background: #f0f0f0;
+    border-left: 3px solid black;
+    padding: 3px 5px;
+    border-radius: 0 4px 4px 0;
+  }
+  .calendar-event-title {
+    font-family: 'DepartureMono', monospace;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .calendar-more {
+    font-family: 'DepartureMono', monospace;
+    font-size: 9px;
+    color: #666;
+    text-align: center;
+    padding: 2px;
+  }
+
+  /* Monthly Grid - 6 weeks */
+  .calendar-month-grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+  }
+  .calendar-month-header-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #f5f5f5;
+    border-bottom: 2px solid black;
+  }
+  .calendar-month-header-cell {
+    padding: 6px;
+    text-align: center;
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-right: 1px solid #ddd;
+  }
+  .calendar-month-header-cell:last-child { border-right: none; }
+  .calendar-month-body {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    flex: 1;
+  }
+  .calendar-month-cell {
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .calendar-month-cell:nth-child(7n) { border-right: none; }
+  .calendar-month-cell.other-month { background: #fafafa; color: #999; }
+  .calendar-month-cell.today { background: #f0f0f0; }
+  .calendar-month-day-num {
+    font-family: 'DepartureMono', monospace;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+  .calendar-month-cell.today .calendar-month-day-num {
+    background: black;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .calendar-month-events {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .calendar-month-event {
+    background: black;
+    color: white;
+    font-family: 'DepartureMono', monospace;
+    font-size: 7px;
+    padding: 1px 2px;
+    border-radius: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .calendar-month-more {
+    font-family: 'DepartureMono', monospace;
+    font-size: 7px;
+    color: #666;
+  }
+
+  /* ===== MY ISSUES VIEW ===== */
+  .my-issues-container {
+    padding: 12px;
+    height: 430px;
+    box-sizing: border-box;
+  }
+  .my-issues-card {
+    background: white;
+    border: 3px solid black;
+    border-radius: 8px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .my-issues-list {
+    flex: 1;
+    padding: 8px 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .my-issue-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+  }
+  .my-issue-item.overdue { border-color: black; background: #f5f5f5; }
+  .my-issue-info { flex: 1; min-width: 0; }
+  .my-issue-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .my-issue-title {
+    font-family: 'DepartureMono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .my-issue-meta {
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    color: #666;
+  }
+  .my-issue-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ===== SPRINT BOARD VIEW ===== */
+  .sprint-board-container {
+    padding: 12px;
+    height: 430px;
+    box-sizing: border-box;
+  }
+  .sprint-board-card {
+    background: white;
+    border: 3px solid black;
+    border-radius: 8px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sprint-board-header {
+    padding: 10px 16px;
+    border-bottom: 2px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sprint-board-title {
+    font-family: 'DepartureMono', monospace;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .sprint-board-progress {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sprint-board-progress-bar {
+    width: 120px;
+    height: 8px;
+    background: #e5e5e5;
+    border: 1px solid black;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .sprint-board-progress-fill {
+    height: 100%;
+    background: black;
+  }
+  .sprint-board-percent {
+    font-family: 'DepartureMono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .sprint-board-columns {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  .sprint-board-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #ddd;
+    overflow: hidden;
+  }
+  .sprint-board-column:last-child { border-right: none; }
+  .sprint-board-column-header {
+    padding: 8px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-family: 'DepartureMono', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sprint-board-column-count {
+    background: #e5e5e5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+  }
+  .sprint-board-items {
+    flex: 1;
+    padding: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sprint-board-item {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 8px;
+  }
+  .sprint-board-item-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+  .sprint-board-item-key {
+    font-family: 'DepartureMono', monospace;
+    font-size: 9px;
+    font-weight: bold;
+    color: #666;
+  }
+  .sprint-board-item-title {
+    font-family: 'DepartureMono', monospace;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sprint-board-item-assignee {
+    font-family: 'DepartureMono', monospace;
+    font-size: 9px;
+    color: #666;
+  }
+</style>
+
+{% case display_mode %}
+
+{% when "calendar_daily" %}
+<!-- ===== DAILY CALENDAR VIEW ===== -->
+<div class="calendar-container">
+  <div class="calendar-card">
+    <div class="calendar-header">
+      <div>
+        <div class="calendar-title">Issues Due Today</div>
+        <div class="calendar-subtitle">{{ "now" | date: "%A, %B %d, %Y" }}</div>
+      </div>
+      <span class="jira-badge">{% assign today_count = 0 %}{% for item in calendar.items %}{% if item.days_until == 0 %}{% assign today_count = today_count | plus: 1 %}{% endif %}{% endfor %}{{ today_count }}</span>
+    </div>
+    <div class="calendar-daily-items">
+      {% assign has_items = false %}
+      {% for item in calendar.items %}
+        {% if item.days_until == 0 %}
+          {% assign has_items = true %}
+          <div class="calendar-daily-event">
+            <div class="jira-issue-icons">
+              {% if show_priority == "yes" %}
+                <span class="jira-priority jira-priority--{{ item.priority | downcase }}">
+                  {% case item.priority_id %}{% when 1 %}!!{% when 2 %}!{% when 3 %}-{% when 4 %}v{% else %}vv{% endcase %}
+                </span>
+              {% endif %}
+              {% if show_issue_type == "yes" %}
+                <span class="jira-type-icon">
+                  {% case item.issue_type_icon %}{% when "story" %}{{ icon_story }}{% when "bug" %}{{ icon_bug }}{% when "task" %}{{ icon_task }}{% when "subtask" %}{{ icon_subtask }}{% when "epic" %}{{ icon_epic }}{% else %}{{ icon_task }}{% endcase %}
+                </span>
+              {% endif %}
+            </div>
+            <div class="calendar-daily-event-info">
+              <div class="calendar-daily-event-title">{{ item.key }} - {{ item.summary }}</div>
+              <div class="calendar-daily-event-meta">
+                <span>{{ item.status }}</span>
+                {% if show_assignee == "yes" and item.assignee %}<span>{{ item.assignee }}</span>{% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+      {% unless has_items %}
+        <div class="jira-empty">No issues due today</div>
+      {% endunless %}
+    </div>
+  </div>
+</div>
+
+{% when "calendar_weekly" %}
+<!-- ===== WEEKLY CALENDAR VIEW ===== -->
+{% assign today_timestamp = last_updated | date: "%s" | plus: 0 %}
+{% assign today_dow = last_updated | date: "%w" | plus: 0 %}
+{% assign seconds_per_day = 86400 %}
+{% assign days_back_to_sunday = today_dow | times: seconds_per_day %}
+{% assign week_start_timestamp = today_timestamp | minus: days_back_to_sunday %}
+<div class="calendar-container">
+  <div class="calendar-card">
+    <div class="calendar-header">
+      <div>
+        <div class="calendar-title">This Week's Issues</div>
+        <div class="calendar-subtitle">{{ calendar.count }} issues with due dates</div>
+      </div>
+    </div>
+    <div class="calendar-week-grid">
+      {% for col in (0..6) %}
+        {% assign col_days_until = col | minus: today_dow | plus: 0 %}
+        {% assign is_today = false %}
+        {% if col == today_dow %}{% assign is_today = true %}{% endif %}
+        {% assign day_offset_seconds = col | times: seconds_per_day %}
+        {% assign day_timestamp = week_start_timestamp | plus: day_offset_seconds %}
+        {% assign day_name = day_timestamp | date: "%a" %}
+        {% assign day_num = day_timestamp | date: "%-d" %}
+        <div class="calendar-day-col">
+          <div class="calendar-day-header{% if is_today %} today{% endif %}">
+            <div class="calendar-day-name">{{ day_name }}</div>
+            <div class="calendar-day-date">{{ day_num }}</div>
+          </div>
+          <div class="calendar-day-items">
+            {% assign day_count = 0 %}
+            {% assign shown_count = 0 %}
+            {% for item in calendar.items %}
+              {% assign item_days_until = item.days_until | plus: 0 %}
+              {% if item_days_until == col_days_until %}
+                {% assign day_count = day_count | plus: 1 %}
+                {% if shown_count < max_calendar_items %}
+                  <div class="calendar-event">
+                    <div class="calendar-event-title">{{ item.key }}</div>
+                  </div>
+                  {% assign shown_count = shown_count | plus: 1 %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% assign remaining = day_count | minus: shown_count %}
+            {% if remaining > 0 %}
+              <div class="calendar-more">+{{ remaining }} more</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% when "calendar_monthly" %}
+<!-- ===== MONTHLY CALENDAR VIEW (6 weeks) ===== -->
+{% assign current_month_num = last_updated | date: "%m" %}
+{% assign current_month_name = last_updated | date: "%B" %}
+{% assign current_year = last_updated | date: "%Y" %}
+{% assign current_day = last_updated | date: "%-d" | plus: 0 %}
+{% assign seconds_per_day = 86400 %}
+{% assign first_of_month_str = current_year | append: "-" | append: current_month_num | append: "-01" %}
+{% assign first_of_month_ts = first_of_month_str | date: "%s" | plus: 0 %}
+{% assign first_dow = first_of_month_str | date: "%w" | plus: 0 %}
+{% assign grid_start_offset = first_dow | times: seconds_per_day %}
+{% assign grid_start_ts = first_of_month_ts | minus: grid_start_offset %}
+<div class="calendar-container">
+  <div class="calendar-card">
+    <div class="calendar-header">
+      <div>
+        <div class="calendar-title">{{ current_month_name }} {{ current_year }}</div>
+        <div class="calendar-subtitle">{{ calendar.count }} issues this month</div>
+      </div>
+    </div>
+    <div class="calendar-month-grid">
+      <div class="calendar-month-header-row">
+        <div class="calendar-month-header-cell">Sun</div>
+        <div class="calendar-month-header-cell">Mon</div>
+        <div class="calendar-month-header-cell">Tue</div>
+        <div class="calendar-month-header-cell">Wed</div>
+        <div class="calendar-month-header-cell">Thu</div>
+        <div class="calendar-month-header-cell">Fri</div>
+        <div class="calendar-month-header-cell">Sat</div>
+      </div>
+      <div class="calendar-month-body">
+        {% comment %} Generate 42 cells (6 weeks x 7 days) {% endcomment %}
+        {% for cell in (0..41) %}
+          {% assign cell_offset = cell | times: seconds_per_day %}
+          {% assign cell_ts = grid_start_ts | plus: cell_offset %}
+          {% assign cell_day = cell_ts | date: "%-d" | plus: 0 %}
+          {% assign cell_month = cell_ts | date: "%m" %}
+          {% assign cell_date_str = cell_ts | date: "%Y-%m-%d" %}
+          {% assign is_current_month = false %}
+          {% if cell_month == current_month_num %}{% assign is_current_month = true %}{% endif %}
+          {% assign is_today = false %}
+          {% if is_current_month and cell_day == current_day %}{% assign is_today = true %}{% endif %}
+          <div class="calendar-month-cell{% if is_today %} today{% endif %}{% unless is_current_month %} other-month{% endunless %}">
+            <div class="calendar-month-day-num">{{ cell_day }}</div>
+            {% if is_current_month %}
+            <div class="calendar-month-events">
+              {% assign event_count = 0 %}
+              {% for item in calendar.items %}
+                {% assign item_date = item.due_date | date: "%Y-%m-%d" %}
+                {% if item_date == cell_date_str %}
+                  {% if event_count < 2 %}
+                    <div class="calendar-month-event">{{ item.key }}</div>
+                  {% endif %}
+                  {% assign event_count = event_count | plus: 1 %}
+                {% endif %}
+              {% endfor %}
+              {% if event_count > 2 %}
+                <div class="calendar-month-more">+{{ event_count | minus: 2 }}</div>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% when "my_issues" %}
+<!-- ===== MY ISSUES VIEW ===== -->
+<div class="my-issues-container">
+  <div class="my-issues-card">
+    <div class="calendar-header">
+      <div>
+        <div class="calendar-title">My Issues</div>
+        <div class="calendar-subtitle">Assigned to {{ current_user.display_name | default: "you" }}</div>
+      </div>
+      <span class="jira-badge">{{ my_issues.count | default: 0 }}</span>
+    </div>
+    <div class="my-issues-list">
+      {% if my_issues.items and my_issues.items.size > 0 %}
+        {% for item in my_issues.items limit: max_issues %}
+          <div class="my-issue-item{% if item.is_overdue %} overdue{% endif %}">
+            <div class="jira-issue-icons">
+              {% if show_priority == "yes" %}
+                <span class="jira-priority jira-priority--{{ item.priority | downcase }}">
+                  {% case item.priority_id %}{% when 1 %}!!{% when 2 %}!{% when 3 %}-{% when 4 %}v{% else %}vv{% endcase %}
+                </span>
+              {% endif %}
+              {% if show_issue_type == "yes" %}
+                <span class="jira-type-icon">
+                  {% case item.issue_type_icon %}{% when "story" %}{{ icon_story }}{% when "bug" %}{{ icon_bug }}{% when "task" %}{{ icon_task }}{% when "subtask" %}{{ icon_subtask }}{% when "epic" %}{{ icon_epic }}{% else %}{{ icon_task }}{% endcase %}
+                </span>
+              {% endif %}
+            </div>
+            <div class="my-issue-info">
+              <div class="my-issue-header">
+                <span class="jira-issue-key">{{ item.key }}</span>
+                <span class="my-issue-title">{{ item.summary | truncate: 40 }}</span>
+              </div>
+              <div class="my-issue-meta">
+                {% if item.due_date %}
+                  Due: {% if item.days_until_due == 0 %}Today{% elsif item.days_until_due == 1 %}Tomorrow{% elsif item.days_until_due < 0 %}{{ item.days_until_due | abs }} days ago{% else %}{{ item.due_date | date: "%b %d" }}{% endif %}
+                {% else %}
+                  No due date
+                {% endif %}
+              </div>
+            </div>
+            <div class="my-issue-right">
+              <span class="jira-status jira-status--{{ item.status_category }}">{{ item.status | truncate: 12, "" }}</span>
+              {% if item.is_overdue %}<span class="jira-overdue">OVERDUE</span>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+        {% assign remaining = my_issues.count | minus: max_issues %}
+        {% if remaining > 0 %}
+          <div class="jira-empty">+{{ remaining }} more issues</div>
+        {% endif %}
+      {% else %}
+        <div class="jira-empty">No issues assigned to you</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% when "sprint_board" %}
+<!-- ===== SPRINT BOARD VIEW ===== -->
+<div class="sprint-board-container">
+  <div class="sprint-board-card">
+    <div class="sprint-board-header">
+      <div class="sprint-board-title">{{ sprint.name | default: "Current Sprint" }}</div>
+      <div class="sprint-board-progress">
+        <span class="sprint-board-days">{{ sprint.days_remaining | default: 0 }} days left</span>
+        <div class="sprint-board-progress-bar">
+          <div class="sprint-board-progress-fill" style="width: {{ sprint.progress_percent | default: 0 }}%;"></div>
+        </div>
+        <span class="sprint-board-percent">{{ sprint.progress_percent | default: 0 }}%</span>
+      </div>
+    </div>
+    <div class="sprint-board-columns">
+      <!-- TO DO Column -->
+      <div class="sprint-board-column">
+        <div class="sprint-board-column-header">
+          <span>TO DO</span>
+          <span class="sprint-board-column-count">{{ sprint.todo.count | default: 0 }}</span>
+        </div>
+        <div class="sprint-board-items">
+          {% if sprint.todo.items %}
+            {% for item in sprint.todo.items limit: max_sprint_items %}
+              <div class="sprint-board-item">
+                <div class="sprint-board-item-header">
+                  {% if show_priority == "yes" %}
+                    <span class="jira-priority jira-priority--{{ item.priority | downcase }}">
+                      {% case item.priority_id %}{% when 1 %}!!{% when 2 %}!{% when 3 %}-{% when 4 %}v{% else %}vv{% endcase %}
+                    </span>
+                  {% endif %}
+                  {% if show_issue_type == "yes" %}
+                    <span class="jira-type-icon">
+                      {% case item.issue_type_icon %}{% when "story" %}{{ icon_story }}{% when "bug" %}{{ icon_bug }}{% when "task" %}{{ icon_task }}{% when "subtask" %}{{ icon_subtask }}{% when "epic" %}{{ icon_epic }}{% else %}{{ icon_task }}{% endcase %}
+                    </span>
+                  {% endif %}
+                  <span class="sprint-board-item-key">{{ item.key }}</span>
+                </div>
+                <div class="sprint-board-item-title">{{ item.summary | truncate: 25 }}</div>
+                {% if show_assignee == "yes" and item.assignee %}
+                  <div class="sprint-board-item-assignee">{{ item.assignee }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+            {% assign todo_remaining = sprint.todo.count | minus: max_sprint_items %}
+            {% if todo_remaining > 0 %}
+              <div class="calendar-more">+{{ todo_remaining }} more</div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      <!-- IN PROGRESS Column -->
+      <div class="sprint-board-column">
+        <div class="sprint-board-column-header">
+          <span>IN PROGRESS</span>
+          <span class="sprint-board-column-count">{{ sprint.in_progress.count | default: 0 }}</span>
+        </div>
+        <div class="sprint-board-items">
+          {% if sprint.in_progress.items %}
+            {% for item in sprint.in_progress.items limit: max_sprint_items %}
+              <div class="sprint-board-item">
+                <div class="sprint-board-item-header">
+                  {% if show_priority == "yes" %}
+                    <span class="jira-priority jira-priority--{{ item.priority | downcase }}">
+                      {% case item.priority_id %}{% when 1 %}!!{% when 2 %}!{% when 3 %}-{% when 4 %}v{% else %}vv{% endcase %}
+                    </span>
+                  {% endif %}
+                  {% if show_issue_type == "yes" %}
+                    <span class="jira-type-icon">
+                      {% case item.issue_type_icon %}{% when "story" %}{{ icon_story }}{% when "bug" %}{{ icon_bug }}{% when "task" %}{{ icon_task }}{% when "subtask" %}{{ icon_subtask }}{% when "epic" %}{{ icon_epic }}{% else %}{{ icon_task }}{% endcase %}
+                    </span>
+                  {% endif %}
+                  <span class="sprint-board-item-key">{{ item.key }}</span>
+                </div>
+                <div class="sprint-board-item-title">{{ item.summary | truncate: 25 }}</div>
+                {% if show_assignee == "yes" and item.assignee %}
+                  <div class="sprint-board-item-assignee">{{ item.assignee }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+            {% assign ip_remaining = sprint.in_progress.count | minus: max_sprint_items %}
+            {% if ip_remaining > 0 %}
+              <div class="calendar-more">+{{ ip_remaining }} more</div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      <!-- DONE Column -->
+      <div class="sprint-board-column">
+        <div class="sprint-board-column-header">
+          <span>DONE</span>
+          <span class="sprint-board-column-count">{{ sprint.done.count | default: 0 }}</span>
+        </div>
+        <div class="sprint-board-items">
+          {% if sprint.done.items %}
+            {% for item in sprint.done.items limit: max_sprint_items %}
+              <div class="sprint-board-item">
+                <div class="sprint-board-item-header">
+                  {% if show_issue_type == "yes" %}
+                    <span class="jira-type-icon">
+                      {% case item.issue_type_icon %}{% when "story" %}{{ icon_story }}{% when "bug" %}{{ icon_bug }}{% when "task" %}{{ icon_task }}{% when "subtask" %}{{ icon_subtask }}{% when "epic" %}{{ icon_epic }}{% else %}{{ icon_task }}{% endcase %}
+                    </span>
+                  {% endif %}
+                  <span class="sprint-board-item-key">{{ item.key }}</span>
+                </div>
+                <div class="sprint-board-item-title">{{ item.summary | truncate: 25 }}</div>
+              </div>
+            {% endfor %}
+            {% assign done_remaining = sprint.done.count | minus: max_sprint_items %}
+            {% if done_remaining > 0 %}
+              <div class="calendar-more">+{{ done_remaining }} more</div>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% else %}
+<!-- ===== DASHBOARD VIEW (Default) ===== -->
+<div class="jira-full">
+  <!-- Left Column: My Issues -->
+  {% if show_assigned_to_me == "yes" %}
+  <div class="jira-col jira-col--left">
+    <div class="jira-card">
+      <div class="jira-header">
+        <span class="jira-header-title">My Issues</span>
+        <span class="jira-badge">{{ my_issues.count | default: 0 }}</span>
+      </div>
+      <div class="jira-content">
+        {% if my_issues.items and my_issues.items.size > 0 %}
+          {% for item in my_issues.items limit: 5 %}
+            <div class="jira-issue">
+              <div class="jira-issue-row">
+                <span class="jira-issue-key">{{ item.key }}</span>
+                <span class="jira-status jira-status--{{ item.status_category }}">{{ item.status | truncate: 12, "" }}</span>
+                {% if item.is_overdue %}<span class="jira-overdue">OVERDUE</span>{% endif %}
+              </div>
+              <div class="jira-issue-summary">{{ item.summary | truncate: 35 }}</div>
+            </div>
+          {% endfor %}
+          {% assign remaining_my = my_issues.count | minus: 5 %}
+          {% if remaining_my > 0 %}
+            <div class="jira-empty">+{{ remaining_my }} more</div>
+          {% endif %}
+        {% else %}
+          <div class="jira-empty">No issues assigned</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Middle Column: Due Soon + Recent Activity -->
+  <div class="jira-col jira-col--middle">
+    {% if show_due_soon == "yes" %}
+    <div class="jira-card jira-card--half">
+      <div class="jira-header">
+        <span class="jira-header-title">Due Soon</span>
+        <span class="jira-badge">{{ due_soon.count | default: 0 }}</span>
+      </div>
+      <div class="jira-content">
+        {% if due_soon.items and due_soon.items.size > 0 %}
+          {% for item in due_soon.items limit: 3 %}
+            <div class="jira-issue">
+              <div class="jira-issue-row">
+                <span class="jira-issue-key">{{ item.key }}</span>
+                <span class="jira-issue-summary">{{ item.summary | truncate: 30 }}</span>
+              </div>
+              <div class="jira-issue-meta">
+                <span>{% if item.days_until_due == 0 %}Today{% elsif item.days_until_due == 1 %}Tomorrow{% elsif item.days_until_due < 0 %}{{ item.days_until_due | abs }}d overdue{% else %}{{ item.due_date | date: "%b %d" }}{% endif %}</span>
+                {% if item.is_overdue %}<span class="jira-overdue">OVERDUE</span>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+          {% assign remaining_due = due_soon.count | minus: 3 %}
+          {% if remaining_due > 0 %}
+            <div class="jira-empty">+{{ remaining_due }} more</div>
+          {% endif %}
+        {% else %}
+          <div class="jira-empty">Nothing due soon</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if show_recent_activity == "yes" %}
+    <div class="jira-card jira-card--half">
+      <div class="jira-header">
+        <span class="jira-header-title">Recent Activity</span>
+        <span class="jira-badge">{{ recent_activity.count | default: 0 }}</span>
+      </div>
+      <div class="jira-content">
+        {% if recent_activity.items and recent_activity.items.size > 0 %}
+          {% for item in recent_activity.items limit: 3 %}
+            <div class="jira-issue">
+              <div class="jira-issue-row">
+                <span class="jira-issue-key">{{ item.key }}</span>
+                <span class="jira-issue-summary">{{ item.summary | truncate: 30 }}</span>
+              </div>
+              <div class="jira-issue-meta">
+                <span>{{ item.action }}</span>
+                <span>{{ item.time_ago }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="jira-empty">No recent activity</div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Right Column: Sprint + Stats -->
+  <div class="jira-col jira-col--right">
+    {% if show_sprint_progress == "yes" and sprint %}
+    <div class="jira-card jira-card--half">
+      <div class="jira-header">
+        <span class="jira-header-title">Sprint</span>
+        <span class="jira-badge">{{ sprint.days_remaining | default: 0 }}d left</span>
+      </div>
+      <div class="jira-content">
+        <div class="jira-sprint-header">
+          <span class="jira-sprint-name">{{ sprint.name | truncate: 15 }}</span>
+        </div>
+        <div class="jira-progress">
+          <div class="jira-progress-bar" style="width: {{ sprint.progress_percent | default: 0 }}%;"></div>
+        </div>
+        <div class="jira-sprint-stats">
+          <span>{{ sprint.completed }}/{{ sprint.total }} done</span>
+          <span>{{ sprint.progress_percent }}%</span>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="jira-card jira-card--half">
+      <div class="jira-header">
+        <span class="jira-header-title">Stats</span>
+      </div>
+      <div class="jira-content">
+        <div class="jira-stats-grid">
+          <div class="jira-stat-box">
+            <span class="jira-stat-value">{{ project_stats.open | default: 0 }}</span>
+            <span class="jira-stat-label">Open</span>
+          </div>
+          <div class="jira-stat-box">
+            <span class="jira-stat-value">{{ project_stats.in_progress | default: 0 }}</span>
+            <span class="jira-stat-label">In Progress</span>
+          </div>
+          <div class="jira-stat-box">
+            <span class="jira-stat-value">{{ project_stats.done | default: 0 }}</span>
+            <span class="jira-stat-label">Done</span>
+          </div>
+          <div class="jira-stat-box">
+            <span class="jira-stat-value">{{ project_stats.overdue | default: 0 }}</span>
+            <span class="jira-stat-label">Overdue</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endcase %}
+
+<div class="title_bar">
+  <span class="title">
+    <span class="app-logo">{{ logo_jira }}</span>
+    {{ app_name | default: "Jira" }}
+  </span>
+  <span class="instance">{{ last_updated | date: "%s" | plus: trmnl.user.utc_offset | date: "%Y-%m-%d %H:%M" }} {{ timezone.name | split: "/" | last }}</span>
+</div>

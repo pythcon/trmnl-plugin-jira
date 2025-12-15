@@ -1,0 +1,186 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: 
+polling_verb: GET
+polling_url: "{{jira_url}}/rest/api/3/search?jql=assignee=currentUser()%20AND%20resolution%20IS%20EMPTY%20ORDER%20BY%20priority%20ASC&maxResults=50&fields=key,summary,status,priority,issuetype,assignee,duedate,updated"
+polling_headers: |-
+  Authorization: Basic {{jira_email}}:{{jira_api_token}}
+  Content-Type: application/json
+polling_body: 
+id: 197262
+custom_fields:
+- keyname: jira_url
+  field_type: string
+  name: Jira URL
+  description: Your Jira Cloud URL (e.g., https://yourcompany.atlassian.net)
+  placeholder: https://yourcompany.atlassian.net
+- keyname: jira_email
+  field_type: string
+  name: Jira Email
+  description: Your Jira account email address
+  placeholder: you@company.com
+- keyname: jira_api_token
+  field_type: string
+  name: API Token
+  description: Generate at id.atlassian.com/manage-profile/security/api-tokens
+  placeholder: your_api_token
+- keyname: project_key
+  field_type: string
+  name: Project Key (Optional)
+  description: Filter to a specific project (e.g., PROJ). Leave empty for all projects.
+  placeholder: PROJ
+- keyname: display_mode
+  field_type: select
+  name: Display Mode
+  description: Choose your preferred view layout
+  options:
+  - Dashboard
+  - Calendar_Daily
+  - Calendar_Weekly
+  - Calendar_Monthly
+  - My_Issues
+  - Sprint_Board
+  default: Dashboard
+- keyname: show_assigned_to_me
+  field_type: select
+  name: Show My Issues
+  description: Display issues assigned to you
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_due_soon
+  field_type: select
+  name: Show Due Soon
+  description: Display issues due within the next 7 days
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_in_progress
+  field_type: select
+  name: Show In Progress
+  description: Display issues currently in progress
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_done_count
+  field_type: select
+  name: Show Done Count
+  description: Display count of completed issues
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_sprint_progress
+  field_type: select
+  name: Show Sprint Progress
+  description: Display sprint progress bar and statistics
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_recent_activity
+  field_type: select
+  name: Show Recent Activity
+  description: Display recently updated issues
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_priority
+  field_type: select
+  name: Show Priority Indicator
+  description: Display priority icons on issues
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_issue_type
+  field_type: select
+  name: Show Issue Type
+  description: Display issue type icons (Bug, Story, Task, etc.)
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: show_assignee
+  field_type: select
+  name: Show Assignee
+  description: Display assignee name on issues
+  options:
+  - 'Yes'
+  - 'No'
+  default: 'Yes'
+- keyname: max_issues
+  field_type: number
+  name: Max Issues to Display
+  description: Maximum number of issues to show in lists (1-15)
+  placeholder: 8
+  min: 1
+  max: 15
+  default: 8
+- keyname: max_calendar_items
+  field_type: number
+  name: Max Calendar Items Per Day
+  description: Maximum issues per day in calendar views (1-5)
+  placeholder: 3
+  min: 1
+  max: 5
+  default: 3
+- keyname: max_sprint_items
+  field_type: number
+  name: Max Sprint Board Items Per Column
+  description: Maximum issues per status column (1-8)
+  placeholder: 5
+  min: 1
+  max: 8
+  default: 5
+- keyname: due_soon_days
+  field_type: number
+  name: Due Soon Threshold (Days)
+  description: Number of days to consider as "due soon" (1-14)
+  placeholder: 7
+  min: 1
+  max: 14
+  default: 7
+- keyname: date_format
+  field_type: select
+  name: Date Format
+  description: How to display dates
+  options:
+  - Relative
+  - Short
+  - Full
+  default: Relative
+- keyname: priority_filter
+  field_type: select
+  name: Priority Filter
+  description: Filter issues by minimum priority level
+  options:
+  - All
+  - Medium_and_above
+  - High_and_above
+  - Highest_only
+  default: All
+- keyname: status_filter
+  field_type: select
+  name: Status Filter
+  description: Filter issues by status category
+  options:
+  - All
+  - Open_only
+  - In_Progress_only
+  - Done_excluded
+  default: All
+- keyname: author_info
+  name: About This Plugin
+  field_type: author_bio
+  description: A beautiful dashboard for Jira Software Cloud. Monitor your issues, sprints, and project progress. Supports Dashboard, Calendar, My Issues, and Sprint Board views.
+  github_url: https://github.com/pythcon/trmnl-plugin-jira
+  learn_more_url: https://trmnlplugins.com
+name: Jira
+refresh_interval: 15
